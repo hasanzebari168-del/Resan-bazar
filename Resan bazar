@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رەسەن بازار | فرۆشگەها ئێکسسواراتێن موبایلێ</title>
+    <!-- وێنەیێ پیتا R بۆ سەرێ براوزەرێ (Favicon) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='900' font-size='65'>R</text></svg>">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Vazirmatn (Great for Arabic/Kurdish script) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar for smooth look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Hide scrollbar on horizontal category scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- ==========================================
+         ١. سەرێ پەڕەی (Header / Navbar)
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- لۆگۆ و ناڤێ براندی -->
+                <a href="#" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden shadow-md group-hover:scale-105 transition-transform shrink-0 border border-brand-500/40">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full">
+                            <rect width="100" height="100" fill="#0f172a"/>
+                            <circle cx="50" cy="50" r="38" fill="none" stroke="#10b981" stroke-width="3" stroke-opacity="0.3"/>
+                            <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#10b981" font-family="Arial, sans-serif" font-weight="900" font-size="60">R</text>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 id="header-store-name" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">رەسەن بازار</h1>
+                        <p class="text-[11px] sm:text-xs text-slate-500 font-medium">ئێکسسواراتێن موبایلێ یێن ئەسڵی</p>
+                    </div>
+                </a>
+
+                <!-- لێگەڕیان (Desktop) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <input type="text" id="search-input-desktop" placeholder="ل کەڤەر، کێبل، شەحنکەر بگەڕە..." 
+                               class="w-full bg-slate-100 border border-slate-200 rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+                    </div>
+                </div>
+
+                <!-- دوگمەیا سەبەتا کرینێ -->
+                <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-4 py-2.5 rounded-xl font-semibold text-sm shadow-md transition-all active:scale-95">
+                    <i class="fa-solid fa-basket-shopping text-brand-400"></i>
+                    <span class="hidden sm:inline">سەبەتە</span>
+                    <span id="cart-badge" class="bg-brand-500 text-white text-xs font-bold min-w-[22px] h-[22px] px-1.5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+
+            <!-- لێگەڕیان (Mobile) -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="search-input-mobile" placeholder="ل کەڤەر، کێبل، شەحنکەر بگەڕە..." 
+                           class="w-full bg-slate-100 border border-slate-200 rounded-xl py-2.5 pr-10 pl-4 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition-all">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3 text-slate-400"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         ٢. پشکا سەرەکی (Hero Banner)
+    =========================================== -->
+    <section class="bg-gradient-to-l from-slate-900 via-slate-800 to-slate-900 text-white py-8 sm:py-12 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#10b981 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="max-w-7xl mx-auto relative z-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="text-center sm:text-right max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 bg-brand-500/20 text-brand-300 border border-brand-500/30 px-3 py-1 rounded-full text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-truck-fast"></i>
+                    گەهاندن بۆ ناڤ دهۆکێ و هەمی قەزایان
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3">
+                    باشترین ئێکسسواراتێن موبایلێ ب <span class="text-brand-400">کوالێتیا بلند</span> و بهایێ گونجاو
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base">
+                    پارەدان ل دەمێ وەرگرتنێ ل بەر دەرگەهێ مالا تە. کەلوپەلێ خۆ هەلبژێرە و ب ئێک کلیک د ڕێکا واتسئەپێ دا داخاز بکە!
+                </p>
+            </div>
+            <div class="hidden sm:flex items-center gap-4 text-center">
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-4 rounded-2xl">
+                    <i class="fa-solid fa-shield-halved text-3xl text-brand-400 mb-2"></i>
+                    <p class="text-xs font-semibold">گرەنتییا کوالێتیێ</p>
+                </div>
+                <div class="bg-white/10 backdrop-blur-sm border border-white/10 p-4 rounded-2xl">
+                    <i class="fa-solid fa-hand-holding-dollar text-3xl text-brand-400 mb-2"></i>
+                    <p class="text-xs font-semibold">پارەدان ل دەمێ وەرگرتنێ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ٣. پشکا پۆلێنکرنێ (Categories)
+    =========================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4" id="category-filters">
+            <!-- دوگمەیێن پۆلێنکرنێ ب شێوەیێ خودکار ژ جاڤاسکریپتی دهێنە چێکرن -->
+        </div>
+
+        <!-- هژمارا کەلوپەلێن بەردەست -->
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <span class="w-2 h-6 bg-brand-500 rounded-full inline-block"></span>
+                کەلوپەلێن بەردەست
+            </h3>
+            <span id="product-count" class="text-xs font-medium text-slate-500 bg-slate-200/70 px-3 py-1 rounded-full">0 کەلوپەل</span>
+        </div>
+
+        <!-- ==========================================
+             ٤. لیستا کەلوپەلان (Product Grid)
+        =========================================== -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- کارتێن کەلوپەلان ل ڤێرە دهێنە پیشاندان -->
+        </div>
+
+        <!-- پەیاما نەدیتنا کەلوپەلی -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+            <i class="fa-solid fa-box-open text-5xl text-slate-300 mb-4"></i>
+            <h4 class="text-lg font-bold text-slate-700 mb-1">چ کەلوپەل نەهاتنە دیتن!</h4>
+            <p class="text-sm text-slate-500">هیڤیدارین پەیڤەکا دی یان پۆلێنەکا دی تاقی بکە.</p>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         ٥. ژێرێ پەڕەی (Footer)
+    =========================================== -->
+    <footer class="bg-slate-900 text-slate-300 mt-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center sm:text-right">
+                <div>
+                    <h4 id="footer-store-name" class="text-white font-extrabold text-lg mb-3">رەسەن بازار | Resen Bazar</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        فرۆشگەها ئۆنلاین یا ئێکسسواراتێن موبایلێ ل دهۆکێ. باشترین کوالێتی ب گونجاوترین بها، دگەل گەهاندنا ب لەز.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-base mb-3">خزمەتگوزارییێن مە</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><i class="fa-solid fa-check text-brand-500 ml-2"></i> پارەدان ل دەمێ وەرگرتنێ</li>
+                        <li><i class="fa-solid fa-check text-brand-500 ml-2"></i> گەهاندن بۆ دهۆک و هەمی قەزایان</li>
+                        <li><i class="fa-solid fa-check text-brand-500 ml-2"></i> دەمێ کارکرنێ: ٩ سپێدێ تا ١١ شەڤ</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-base mb-3">پەیوەندی ب مە ڤە</h4>
+                    <p class="text-sm text-slate-400 mb-3"><i class="fa-solid fa-location-dot text-brand-500 ml-2"></i> دهۆک، هەرێما کوردستانێ</p>
+                    <a id="footer-whatsapp-link" href="#" target="_blank" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-colors">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        پەیوەندی ب رێکا واتسئەپێ
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-6 text-center text-xs text-slate-500">
+                © 2026 <span id="footer-copyright-name">رەسەن بازار</span>. هەمی ماف پاراستینە.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         ٦. پەنجەرا سەبەتا کرینێ (Slide-over Cart Drawer)
+    =========================================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden transition-opacity opacity-0"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform -translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- سەرێ سەبەتێ -->
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-slate-900 text-brand-400 flex items-center justify-center">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg font-extrabold text-slate-900">سەبەتا کرینێ</h2>
+                    <p id="cart-drawer-count" class="text-xs text-slate-500">0 کەلوپەل د ناڤ سەبەتێ دا</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="w-9 h-9 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- ناڤەڕۆکا سەبەتێ (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-5 space-y-5">
+            <!-- لیستا کەلوپەلێن هەلبژارتی -->
+            <div id="cart-items-container" class="space-y-3">
+                <!-- ب شێوەیێ خودکار دهێنە پڕکرن -->
+            </div>
+
+            <!-- ئەگەر سەبەتە یا ڤالا بیت -->
+            <div id="cart-empty-msg" class="text-center py-10">
+                <i class="fa-solid fa-cart-arrow-down text-5xl text-slate-200 mb-3"></i>
+                <p class="text-slate-600 font-bold mb-1">سەبەتا تە یا ڤالایە!</p>
+                <p class="text-xs text-slate-400">کەلوپەلان ژ لیستا پەڕەی زێدەبکە بۆ داخازکرنێ.</p>
+            </div>
+
+            <!-- فۆرما تەمامکرنا داخازیێ (تنێ دەمێ کەلوپەل هەبن دیار دبیت) -->
+            <div id="checkout-section" class="hidden border-t border-slate-200 pt-5 space-y-4">
+                
+                <!-- هەلبژارتنا جهێ گەهاندنێ -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-800 mb-2">
+                        <i class="fa-solid fa-truck text-brand-600 ml-1"></i> جهێ گەهاندنێ هەلبژێرە:
+                    </label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="deliveryLocation" value="duhok" checked onchange="updateCartUI()" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 text-center transition-all">
+                                <p class="text-xs font-bold text-slate-900">ناڤ دهۆکێ</p>
+                                <p id="label-duhok-fee" class="text-xs font-semibold text-brand-600 mt-0.5">٣,٠٠٠ دینار</p>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="deliveryLocation" value="outside" onchange="updateCartUI()" class="peer sr-only">
+                            <div class="p-3 rounded-xl border-2 border-slate-200 peer-checked:border-brand-500 peer-checked:bg-brand-50 text-center transition-all">
+                                <p class="text-xs font-bold text-slate-900">قەزا و باژێرێن دی</p>
+                                <p id="label-outside-fee" class="text-xs font-semibold text-brand-600 mt-0.5">٥,٠٠٠ دینار</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- پوختەیا حیسابێ -->
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>بهایێ کەلوپەلان:</span>
+                        <span id="cart-subtotal" class="font-bold">0 دینار</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>کرێیێ گەهاندنێ:</span>
+                        <span id="cart-delivery" class="font-bold">3,000 دینار</span>
+                    </div>
+                    <div class="border-t border-slate-200 pt-2 mt-2 flex justify-between text-base font-extrabold text-slate-900">
+                        <span>کۆمێ گشتی:</span>
+                        <span id="cart-total" class="text-brand-600">0 دینار</span>
+                    </div>
+                </div>
+
+                <!-- فۆرما پێزانینێن کریاری -->
+                <form id="checkout-form" onsubmit="submitOrderToWhatsApp(event)" class="space-y-3">
+                    <h4 class="text-sm font-bold text-slate-800 pt-1">پێزانینێن وەرگری:</h4>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ناڤێ تە *</label>
+                        <input type="text" id="customer-name" required placeholder="نموونە: ئەحمەد محەمەد" 
+                               class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ژمارا موبایلێ *</label>
+                        <input type="tel" id="customer-phone" required placeholder="0750 000 0000" dir="ltr"
+                               class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-right focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">ناڤنیشان ل دهۆکێ (گەڕەک یان نێزیک جهەکێ دیار) *</label>
+                        <textarea id="customer-address" required rows="2" placeholder="نموونە: دهۆک، گەڕەکا ماسیکێ، نێزیک مزگەفتا..." 
+                                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white"></textarea>
+                    </div>
+
+                    <!-- دوگمەیا هنارتنێ بۆ واتسئەپێ -->
+                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2 text-sm sm:text-base transition-all active:scale-[0.98] mt-2">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        هنارتنا داخازیێ بۆ واتسئەپێ
+                    </button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==========================================
+         ٧. پەیاما کورت (Toast Notification)
+    =========================================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2.5 z-50 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-brand-400"></i>
+        <span id="toast-msg">هاتە زێدەکرن بۆ سەبەتێ</span>
+    </div>
+
+    <!-- ==========================================
+         ٨. کۆدێ جاڤاسکریپت و ڕێکخستنا فرۆشگەهێ
+    =========================================== -->
+    <script>
+        /**
+         * =================================================================
+         * بەشێ ڕێکخستنێن فرۆشگەهێ (ل ڤێرە ناڤ و ژمارە و کەلوپەلان بگۆهۆڕە!)
+         * =================================================================
+         */
+        const STORE_CONFIG = {
+            storeName: "رەسەن بازار | Resen Bazar",
+            shortName: "رەسەن بازار",
+            whatsappNumber: "9647503233256", // ژمارا واتسئەپێ یا تە (07503233256)
+            deliveryFeeDuhok: 3000,          // کرێیێ گەهاندنێ ل ناڤ دهۆکێ (ب دینار)
+            deliveryFeeOutside: 5000,        // کرێیێ گەهاندنێ بۆ قەزا و باژێرێن دی (ب دینار)
+            currency: "دینار"
+        };
+
+        // پۆلێنکرنا کەلوپەلان (Categories)
+        const CATEGORIES = [
+            { id: "all", name: "هەمی", icon: "fa-border-all" },
+            { id: "cases", name: "کەڤەرێن MagSafe", icon: "fa-mobile-screen" },
+            { id: "cables", name: "کێبلێن شەحنێ", icon: "fa-plug" },
+            { id: "chargers", name: "شەحنکەرێن خێرا", icon: "fa-bolt" },
+            { id: "stands", name: "ستاند", icon: "fa-mobile-button" },
+            { id: "cleaning", name: "پاکێجێن پاقژکرنێ", icon: "fa-spray-can-sparkles" }
+        ];
+
+        // لیستا کەلوپەلان (دشێی ل ڤێرە کەلوپەلێن نوو زێدەبکەی یان بهایان بگۆهۆڕی)
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "کەڤەرێ MagSafe یێ ئەسڵی",
+                category: "cases",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "پاراستنا تەمام بۆ ئایفۆنێ دگەل مەگناتیسێ بهێز بۆ شەحنێ بێسیم.",
+                image: "https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?auto=format&fit=crop&w=600&q=80",
+                badge: "پتر دهێتە خواستن"
+            },
+            {
+                id: 2,
+                name: "کێبلێ شەحنێ یێ ئاخنی (Braided)",
+                category: "cables",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "کوالێتیا گەلەک بلند و نەقەتیێ، بۆ USB-C و Lightning ب درێژاهیا ١.٢ مەتر.",
+                image: "https://images.unsplash.com/photo-1616410011236-7a42121dd981?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 3,
+                name: "ستاندێ موبایلێ یێ سەر مێزێ",
+                category: "stands",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "ماددەیێ ئەلەمنیۆم، گونجاو بۆ هەمی جۆرێن موبایل و تابلێتان ل سەر مێزا خاندن و کاری.",
+                image: "https://images.unsplash.com/photo-1586105251261-72a756497a11?auto=format&fit=crop&w=600&q=80",
+                badge: "بێ مۆدێل"
+            },
+            {
+                id: 4,
+                name: "شەحنکەرێ خێرا ٢٠ وات (PD Fast)",
+                category: "chargers",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "شەحنکرنا لەز و بێ مەترسی دگەل پاراستنا پاتریا موبایلا تە.",
+                image: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=600&q=80",
+                badge: "کوالێتیا بلند"
+            },
+            {
+                id: 5,
+                name: "پاکێجێ پاقژکرنا شاشە و سەماعەیان",
+                category: "cleaning",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "دەرمانێ تایبەت و فەرچە بۆ پاقژکرنا شاشا موبایلێ، ئایپادێ و AirPods.",
+                image: "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?auto=format&fit=crop&w=600&q=80",
+                badge: "بها کێم"
+            },
+            {
+                id: 6,
+                name: "ستاندێ ناڤ سەیارێ یێ مەگناتیسی",
+                category: "stands",
+                price: 5000, // <--- تەنێ ڤێ ژمارێ بگۆهۆڕە
+                desc: "مەگناتیسەکێ گەلەک بهێز کو موبایلێ ل سەر ڕێکێن نەخۆش ژی ب باشی ڕادگریت.",
+                image: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80",
+                badge: "نوو"
+            }
+        ];
+
+        // =================================================================
+        // داتا و سێتێپێ دەستپێکێ
+        // =================================================================
+        let cart = []; // [{ id, quantity }]
+        let currentCategory = "all";
+        let searchQuery = "";
+
+        // فۆرماتکرنا ژماران ب شێوەیێ ١٥,٠٠٠ دینار
+        function formatPrice(amount) {
+            return amount.toLocaleString('en-US') + " " + STORE_CONFIG.currency;
+        }
+
+        // دەستپێکرنا پەڕەی
+        document.addEventListener("DOMContentLoaded", () => {
+            // دانانا ناڤ و زانیاریێن براندی
+            document.title = STORE_CONFIG.storeName;
+            document.getElementById("header-store-name").textContent = STORE_CONFIG.shortName;
+            document.getElementById("footer-store-name").textContent = STORE_CONFIG.storeName;
+            document.getElementById("footer-copyright-name").textContent = STORE_CONFIG.shortName;
+            document.getElementById("footer-whatsapp-link").href = `https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+            
+            document.getElementById("label-duhok-fee").textContent = formatPrice(STORE_CONFIG.deliveryFeeDuhok);
+            document.getElementById("label-outside-fee").textContent = formatPrice(STORE_CONFIG.deliveryFeeOutside);
+
+            // دروستکرنا پۆلێنکرن و کەلوپەلان
+            renderCategories();
+            renderProducts();
+
+            // گوهێ خۆ بدە لێگەڕیانێ (Desktop & Mobile)
+            const handleSearch = (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                document.getElementById("search-input-desktop").value = e.target.value;
+                document.getElementById("search-input-mobile").value = e.target.value;
+                renderProducts();
+            };
+            document.getElementById("search-input-desktop").addEventListener("input", handleSearch);
+            document.getElementById("search-input-mobile").addEventListener("input", handleSearch);
+        });
+
+        // نیشاندانا دوگمەیێن پۆلێنکرنێ
+        function renderCategories() {
+            const container = document.getElementById("category-filters");
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat.id === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" 
+                            class="shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                                isActive 
+                                ? 'bg-slate-900 text-white shadow-md scale-[1.02]' 
+                                : 'bg-white text-slate-600 border border-slate-200 hover:border-brand-500 hover:text-brand-600'
+                            }">
+                        <i class="fa-solid ${cat.icon} ${isActive ? 'text-brand-400' : 'text-slate-400'}"></i>
+                        ${cat.name}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(catId) {
+            currentCategory = catId;
+            renderCategories();
+            renderProducts();
+        }
+
+        // نیشاندانا کەلوپەلان د شێوێ گرید دا
+        function renderProducts() {
+            const grid = document.getElementById("product-grid");
+            const emptyState = document.getElementById("empty-state");
+            const countLabel = document.getElementById("product-count");
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchesCat = currentCategory === "all" || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} کەلوپەل`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(p => `
+                <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-500/40 transition-all duration-300 flex flex-col group">
+                    <div class="relative overflow-hidden bg-slate-100 aspect-[4/3]">
+                        <img src="${p.image}" alt="${p.name}" loading="lazy"
+                             onerror="this.src='https://placehold.co/600x450/e2e8f0/475569?text=Image'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        ${p.badge ? `<span class="absolute top-3 right-3 bg-slate-900/90 backdrop-blur-sm text-brand-400 text-[11px] font-bold px-3 py-1 rounded-full shadow-md">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="p-5 flex flex-col flex-1">
+                        <h4 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">${p.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4 flex-1">${p.desc}</p>
+                        
+                        <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-3">
+                            <div>
+                                <p class="text-[11px] text-slate-400 font-medium">بها</p>
+                                <p class="text-base sm:text-lg font-extrabold text-brand-600">${formatPrice(p.price)}</p>
+                            </div>
+                            <button onclick="addToCart(${p.id})" 
+                                    class="bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors active:scale-95 shadow-sm">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                زێدەبکە بۆ سەبەتێ
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // =================================================================
+        // فەنکشنێن سەبەتا کرینێ (Cart Logic)
+        // =================================================================
+        function addToCart(productId) {
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: productId, quantity: 1 });
+            }
+            updateCartUI();
+            const product = PRODUCTS.find(p => p.id === productId);
+            showToast(`"${product.name}" هاتە زێدەکرن بۆ سەبەتێ`);
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cart-badge");
+            const drawerCount = document.getElementById("cart-drawer-count");
+            const container = document.getElementById("cart-items-container");
+            const emptyMsg = document.getElementById("cart-empty-msg");
+            const checkoutSection = document.getElementById("checkout-section");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            drawerCount.textContent = `${totalItems} کەلوپەل د ناڤ سەبەتێ دا`;
+
+            if (cart.length === 0) {
+                container.innerHTML = "";
+                emptyMsg.classList.remove("hidden");
+                checkoutSection.classList.add("hidden");
+                return;
+            }
+
+            emptyMsg.classList.add("hidden");
+            checkoutSection.classList.remove("hidden");
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                const itemTotal = product.price * item.quantity;
+                subtotal += itemTotal;
+                return `
+                    <div class="flex items-center gap-3 bg-slate-50 border border-slate-200 p-3 rounded-xl">
+                        <img src="${product.image}" alt="${product.name}" class="w-16 h-16 rounded-lg object-cover bg-slate-200 shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h5 class="text-sm font-bold text-slate-900 truncate">${product.name}</h5>
+                            <p class="text-xs font-semibold text-brand-600 mt-0.5">${formatPrice(product.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="changeQty(${product.id}, -1)" class="w-6 h-6 rounded-md bg-slate-200 hover:bg-slate-300 text-slate-800 flex items-center justify-center text-xs font-bold">-</button>
+                                <span class="text-xs font-bold w-5 text-center">${item.quantity}</span>
+                                <button onclick="changeQty(${product.id}, 1)" class="w-6 h-6 rounded-md bg-slate-900 hover:bg-brand-600 text-white flex items-center justify-center text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeItem(${product.id})" class="text-slate-400 hover:text-red-500 p-2 transition-colors" title="ژێبرن">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+            // حیسابکرنا کرێیێ گەهاندنێ
+            const locationInput = document.querySelector('input[name="deliveryLocation"]:checked').value;
+            const deliveryFee = locationInput === "duhok" ? STORE_CONFIG.deliveryFeeDuhok : STORE_CONFIG.deliveryFeeOutside;
+            const grandTotal = subtotal + deliveryFee;
+
+            document.getElementById("cart-subtotal").textContent = formatPrice(subtotal);
+            document.getElementById("cart-delivery").textContent = formatPrice(deliveryFee);
+            document.getElementById("cart-total").textContent = formatPrice(grandTotal);
+        }
+
+        // ڤەکرن و گرتنا پەنجەرا سەبەتێ
+        function toggleCart() {
+            const drawer = document.getElementById("cart-drawer");
+            const overlay = document.getElementById("cart-overlay");
+            const isOpen = !drawer.classList.contains("-translate-x-full");
+
+            if (isOpen) {
+                drawer.classList.add("-translate-x-full");
+                overlay.classList.add("opacity-0");
+                setTimeout(() => overlay.classList.add("hidden"), 300);
+            } else {
+                overlay.classList.remove("hidden");
+                setTimeout(() => {
+                    overlay.classList.remove("opacity-0");
+                    drawer.classList.remove("-translate-x-full");
+                }, 10);
+            }
+        }
+
+        // پەیاما کورت (Toast)
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("translate-y-20", "opacity-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("translate-y-20", "opacity-0");
+            }, 2500);
+        }
+
+        // =================================================================
+        // هنارتنا داخازیێ بۆ واتسئەپێ (WhatsApp Order Summary)
+        // =================================================================
+        function submitOrderToWhatsApp(event) {
+            event.preventDefault();
+            if (cart.length === 0) return;
+
+            const name = document.getElementById("customer-name").value.trim();
+            const phone = document.getElementById("customer-phone").value.trim();
+            const address = document.getElementById("customer-address").value.trim();
+            const locationVal = document.querySelector('input[name="deliveryLocation"]:checked').value;
+            const locationName = locationVal === "duhok" ? "ناڤ دهۆکێ" : "قەزا و باژێرێن دی";
+            const deliveryFee = locationVal === "duhok" ? STORE_CONFIG.deliveryFeeDuhok : STORE_CONFIG.deliveryFeeOutside;
+
+            let subtotal = 0;
+            let itemsText = "";
+            cart.forEach((item, index) => {
+                const product = PRODUCTS.find(p => p.id === item.id);
+                const lineTotal = product.price * item.quantity;
+                subtotal += lineTotal;
+                itemsText += `${index + 1}. ${product.name} (${item.quantity} دانە) - ${formatPrice(lineTotal)}\n`;
+            });
+
+            const grandTotal = subtotal + deliveryFee;
+
+            const message = 
+`سلاڤ ${STORE_CONFIG.shortName} 👋
+من داخازییەکا نوو هەیە:
+
+*📦 کەلوپەلێن داخازکری:*
+${itemsText}
+*💰 پوختەیا حیسابێ:*
+- بهایێ کەلوپەلان: ${formatPrice(subtotal)}
+- گەهاندن (${locationName}): ${formatPrice(deliveryFee)}
+- *کۆمێ گشتی: ${formatPrice(grandTotal)}*
+
+*👤 پێزانینێن وەرگری:*
+- ناڤ: ${name}
+- موبایل: ${phone}
+- ناڤنیشان: ${address}
+
+دەستخۆش و چاڤەرێی بەرسڤا وە مە.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, "_blank");
+        }
+    </script>
+</body>
+</html>
